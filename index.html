@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Two Excel Geofence Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<!-- SheetJS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- Mappls SDK -->
+<script src="https://apis.mappls.com/advancedmaps/api/d8d7172a111ef3e363787dafa39dc89d/map_sdk?layer=vector&v=3.0&callback=initMap" defer async></script>
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Upload Section -->
+  <div class="upload-row">
+    <div class="upload-box">
+      <h3>Upload Excel 1</h3>
+      <input type="file" accept=".xlsx,.xls" onchange="loadExcel(event, 1)">
+    </div>
+
+    <div class="upload-box">
+      <h3>Upload Excel 2</h3>
+      <input type="file" accept=".xlsx,.xls" onchange="loadExcel(event, 2)">
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="button-row">
+    <button onclick="refreshPage()" style="background:#dc3545;">Reset</button>
+    <button onclick="showMap()">Show Map</button>
+  </div>
+
+  <!-- Table 1 -->
+  <div id="section-1" class="table-section">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Lat</th><th>Lng</th></tr>
+        </thead>
+        <tbody id="tbody1"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Table 2 -->
+  <div id="section-2" class="table-section">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Lat</th><th>Lng</th></tr>
+        </thead>
+        <tbody id="tbody2"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div id="map"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
